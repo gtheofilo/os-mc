@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>University Subjects</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 350px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #f1f1f1;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        li:hover {
+            background: #4facfe;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .nav a {
+            margin: 10px;
+            color: black;
+        }
+
+        .nav a:hover {
+            color: blue;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>📚 University Subjects</h2>
+        <div class="nav">
+            <a href="/create_subject">+ Add New Subject</a>
+            {% if session.get('user_id') %}
+            <a href="/logout">Logout</a>
+            {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+            {% endif %}
+
+        </div>
+        <ul>
+            {% for subject in available_subjects %}
+            <li>{{ subject.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+</body>
+
+</html>
